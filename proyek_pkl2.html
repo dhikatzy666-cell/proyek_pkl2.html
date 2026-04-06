@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemusnahan Buah dan Daging</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #f4f4f4, #e0e0e0);
+    }
+    header {
+      background: linear-gradient(90deg, #8b0000, #cc0000);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #333;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #ff4d4d;
+    }
+    .container {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.02);
+    }
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 20px;
+    }
+    button {
+      background: #8b0000;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #ff1a1a;
+    }
+    input, select {
+      padding: 8px;
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .log {
+      background: #fafafa;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 Sistem Pemusnahan Buah & Daging</h1>
+  <p>Simulasi interaktif keamanan pangan</p>
+</header>
+
+<nav>
+  <a href="#buah">Buah</a>
+  <a href="#daging">Daging</a>
+  <a href="#log">Riwayat</a>
+</nav>
+
+<div class="container">
+
+  <div id="buah" class="card">
+    <h2>🍎 Pemusnahan Buah</h2>
+    <p>Masukkan jenis buah yang rusak:</p>
+    <input type="text" id="inputBuah" placeholder="Contoh: Apel busuk">
+    <button onclick="musnahkan('buah')">Musnahkan Buah</button>
+    <p id="statusBuah"></p>
+  </div>
+
+  <div id="daging" class="card">
+    <h2>🥩 Pemusnahan Daging</h2>
+    <p>Pilih jenis daging:</p>
+    <select id="inputDaging">
+      <option value="Ayam">Ayam</option>
+      <option value="Sapi">Sapi</option>
+      <option value="Ikan">Ikan</option>
+    </select>
+    <button onclick="musnahkan('daging')">Musnahkan Daging</button>
+    <p id="statusDaging"></p>
+  </div>
+
+  <div id="log" class="card">
+    <h2>📋 Riwayat Pemusnahan</h2>
+    <div class="log" id="logData"></div>
+    <button onclick="hapusLog()">Hapus Riwayat</button>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Edukasi Keamanan Pangan</p>
+</footer>
+
+<script>
+  function getWaktu() {
+    return new Date().toLocaleString();
+  }
+
+  function tambahLog(teks) {
+    const log = document.getElementById('logData');
+    const item = document.createElement('div');
+    item.textContent = teks;
+    log.prepend(item);
+  }
+
+  function musnahkan(jenis) {
+    if (jenis === 'buah') {
+      const buah = document.getElementById('inputBuah').value;
+      if (!buah) {
+        alert('Masukkan nama buah dulu!');
+        return;
+      }
+      document.getElementById('statusBuah').innerText = '✅ ' + buah + ' telah dimusnahkan!';
+      tambahLog('[' + getWaktu() + '] Buah dimusnahkan: ' + buah);
+    } else {
+      const daging = document.getElementById('inputDaging').value;
+      document.getElementById('statusDaging').innerText = '✅ Daging ' + daging + ' telah dimusnahkan!';
+      tambahLog('[' + getWaktu() + '] Daging dimusnahkan: ' + daging);
+    }
+  }
+
+  function hapusLog() {
+    document.getElementById('logData').innerHTML = '';
+  }
+</script>
+
+</body>
+</html>
